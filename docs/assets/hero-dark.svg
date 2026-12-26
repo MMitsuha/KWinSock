@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="KWinSock — Synchronous WSK socket interface for Windows drivers">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050C18"/>
+      <stop offset="52%" stop-color="#0B1930"/>
+      <stop offset="100%" stop-color="#071324"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="17%" cy="36%" r="48%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#06B6D4" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="84%" cy="70%" r="46%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#2563EB" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#06B6D4" stop-opacity="0.9"/>
+      <stop offset="56%" stop-color="#38BDF8" stop-opacity="0.9"/>
+      <stop offset="82%" stop-color="#3B82F6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="68%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+    <linearGradient id="hex-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#1E3A5F" fill-opacity="0.55"/>
+    </pattern>
+    <clipPath id="frame-clip">
+      <rect x="0.5" y="0.5" width="1199" height="319" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame-clip)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <rect width="1200" height="320" fill="url(#glow1)"/>
+    <rect width="1200" height="320" fill="url(#glow2)"/>
+
+    <!-- Right-side WSK API Lifecycle Panel -->
+    <rect x="884" y="48" width="288" height="224" rx="12" fill="#081426" fill-opacity="0.78" stroke="#18365C" stroke-width="1"/>
+    <g font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="11.5">
+      <text x="898" y="74" fill="#22D3EE" font-weight="600">// KWinSock/WskSocket.h</text>
+      <text x="898" y="98" fill="#E2E8F0">KsInitialize()<tspan x="1084" fill="#64748B">// WSK 1.0</tspan></text>
+      <text x="898" y="118" fill="#E2E8F0">KsGetAddrInfo()<tspan x="1084" fill="#64748B">// DNS</tspan></text>
+      <text x="898" y="138" fill="#7DD3FC">KsCreateConnectionSocket()</text>
+      <line x1="898" y1="152" x2="1158" y2="152" stroke="#163050" stroke-width="1"/>
+      <text x="898" y="174" fill="#CBD5E1">KsConnect / KsBind / KsAccept</text>
+      <text x="898" y="196" fill="#67E8F9">KsSend / KsRecv<tspan x="1084" fill="#64748B">// TCP</tspan></text>
+      <text x="898" y="218" fill="#93C5FD">KsSendTo / KsRecvFrom<tspan x="1084" fill="#64748B">// UDP</tspan></text>
+      <text x="898" y="240" fill="#94A3B8">KsCloseSocket() / KsDestroy()</text>
+      <text x="898" y="260" fill="#64748B">MDL Lock + Reusable IRP Sync</text>
+    </g>
+    <line x1="868" y1="48" x2="868" y2="272" stroke="#173052" stroke-width="1"/>
+
+    <!-- Top & bottom accent hairlines -->
+    <rect x="0" y="0" width="1200" height="2" fill="url(#accent-line)"/>
+    <rect x="0" y="318" width="1200" height="2" fill="url(#accent-line)" opacity="0.5"/>
+
+    <!-- Bespoke Emblem: Ring-0 Kernel Socket Hexagon + Bidirectional Packet Flow -->
+    <g transform="translate(130, 160)">
+      <!-- Outer network orbit -->
+      <circle cx="0" cy="0" r="64" fill="#09172B" fill-opacity="0.8" stroke="#1A3A63" stroke-width="1.3"/>
+      <circle cx="0" cy="0" r="54" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 5"/>
+
+      <!-- Hexagonal kernel socket housing -->
+      <polygon points="0,-42 36.4,-21 36.4,21 0,42 -36.4,21 -36.4,-21" fill="#0D223D" stroke="url(#hex-stroke)" stroke-width="2.5"/>
+
+      <!-- Bidirectional TX/RX stream chevrons inside socket -->
+      <path d="M -18 -8 H 14 L 7 -15 M 14 -8 L 7 -1" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 18 8 H -14 L -7 1 M -14 8 L -7 15" fill="none" stroke="#60A5FA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Radial link spokes to 3 outer network nodes -->
+      <line x1="0" y1="-42" x2="0" y2="-60" stroke="#22D3EE" stroke-width="1.8"/>
+      <line x1="36.4" y1="21" x2="52" y2="30" stroke="#38BDF8" stroke-width="1.8"/>
+      <line x1="-36.4" y1="21" x2="-52" y2="30" stroke="#3B82F6" stroke-width="1.8"/>
+
+      <circle cx="0" cy="-62" r="4" fill="#22D3EE"/>
+      <circle cx="54" cy="31" r="4" fill="#38BDF8"/>
+      <circle cx="-54" cy="31" r="4" fill="#60A5FA"/>
+    </g>
+
+    <!-- Main Typography -->
+    <g transform="translate(232, 8)">
+      <text x="0" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#22D3EE">WINSOCK KERNEL · C DRIVER LIBRARY</text>
+      <text x="0" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="58" font-weight="800" letter-spacing="1.2" fill="url(#wordmark)">KWinSock</text>
+      <text x="0" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16.5" font-weight="400" fill="#CBD5E1">Synchronous WSK socket interface for Windows drivers</text>
+
+      <!-- Capability pills -->
+      <g transform="translate(0, 224)" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+        <rect x="0" y="0" width="154" height="28" rx="6" fill="#0B2538" stroke="#06B6D4" stroke-opacity="0.55"/>
+        <text x="77" y="14" text-anchor="middle" dominant-baseline="central" fill="#67E8F9">WSK 1.0 / Netio</text>
+
+        <rect x="166" y="0" width="106" height="28" rx="6" fill="#0D2040" stroke="#3B82F6" stroke-opacity="0.55"/>
+        <text x="219" y="14" text-anchor="middle" dominant-baseline="central" fill="#93C5FD">TCP &amp; UDP</text>
+
+        <rect x="284" y="0" width="130" height="28" rx="6" fill="#10253A" stroke="#38BDF8" stroke-opacity="0.48"/>
+        <text x="349" y="14" text-anchor="middle" dominant-baseline="central" fill="#BAE6FD">llhttp &amp; MD5</text>
+      </g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="18" fill="none" stroke="#18365C" stroke-width="1.2"/>
+</svg>
